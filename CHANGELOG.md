@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.8
+
+- **The story with three and four players.** Story Co-op, for two on the Xbox, is open to three and four in split
+  screen: pick 3 or 4 Players on the title screen. Players 3 and 4 start beside 1 and 2. Weapons and ammunition are
+  shared in pairs (1 with 3, 2 with 4): what one picks up, both get. Enemies go after all four, checkpoints keep what
+  everybody has, and a level is lost only when everybody is down. The levels have the objects and enemies of
+  two-player co-op (`game/src/game/ts2_coop4.cpp`). One and two players play as before.
+- **"PS5 storage was removed" after a level.** The save of a profile after a finished level could fail at random with
+  that message, with any number of players: a file's time came out slightly different each time the game asked.
+
 ## 0.1.7
 
 - **Your own controller picture.** `python3 tools/mkbuttons.py --image my-controller.png` fits a picture of a

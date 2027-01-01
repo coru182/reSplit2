@@ -66,6 +66,8 @@ services.
   and the Controls menu shows a PlayStation-style controller with its buttons named as the DualSense's (L1, R2, L3...).
 - **PS5 in the game's text.** "Please don't turn off your PS5 console", and your saves live on "PS5 storage".
 - **Four-player split screen.** Sign in more users on the PS5 (guests are enough) and turn on their controllers.
+- **The story for up to four.** Story Co-op was for two on the Xbox; here three and four can play it too, in split
+  screen. Players 1 and 3 share the weapons and ammunition they pick up, and so do 2 and 4.
 - **L2 aims, R2 fires**, as in today's shooters (the menu brings back the Xbox layout).
 - **An in-game menu.** L3 + R3 at any time: render resolution, V-Sync, frame rate counter, texture filtering, the
   soft filter, the trigger layout, vibration, stick deadzone and trigger threshold.

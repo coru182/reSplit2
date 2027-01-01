@@ -1,4 +1,4 @@
-reSplit2 0.1.7 - TimeSplitters 2 (US Xbox), recompiled for the PS5
+reSplit2 0.1.8 - TimeSplitters 2 (US Xbox), recompiled for the PS5
 ==================================================================
 
 A test build. An unofficial fan port: the original Xbox game's code, statically recompiled into a native PS5 app.
@@ -36,6 +36,8 @@ Play
 ----
 Start the reSplit2 tile. Player 1 is the user who started it. For split screen (up to four players), sign in more
 users on the PS5 (guests are enough) and turn on their controllers.
+Story Co-op, for two on the Xbox, takes three and four players too. Players 1 and 3 share the weapons and ammunition
+they pick up, and so do 2 and 4.
 
   Xbox            DualSense
   A B X Y         Cross Circle Square Triangle
