@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.9
+
+- **Widescreen.** The picture fills a 16:9 TV. The Xbox game had no widescreen mode; here its cameras, in play, in
+  split screen and in scenes, see more at the sides, and the HUD, text, crosshair, scope, glows and menus keep their
+  proportions (`game/src/game/ts2_wide.cpp`). The banner across the top of the menus is stretched, and the title's
+  hexagons are cut at the top and bottom. **Widescreen** in the settings menu (Picture page) goes back to 4:3. Settings
+  files from before are turned to widescreen once; after that the menu's choice stands.
+
 ## 0.1.8
 
 - **The story with three and four players.** Story Co-op, for two on the Xbox, is open to three and four in split

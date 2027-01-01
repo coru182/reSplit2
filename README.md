@@ -60,8 +60,9 @@ services.
   120 Hz ones included.
 - **A sharp picture.** The soft filter the game laid over every frame for the TVs of its day is off (the menu brings
   it back), and textures get 16x filtering.
-- **The console's own look.** TimeSplitters 2 had no widescreen mode on the Xbox, so its 4:3 picture keeps its
-  shape, with bars at the sides. The lens flares, motion blur and screen effects are the game's.
+- **Widescreen.** TimeSplitters 2 had no widescreen mode on the Xbox. Here it fills a 16:9 TV and shows more at the
+  sides, without stretching the HUD; the settings menu goes back to the Xbox's 4:3.
+- **The console's own look.** The lens flares, motion blur and screen effects are the game's.
 - **PlayStation buttons.** The menus and prompts show Cross, Circle, Square and Triangle, drawn four times sharper,
   and the Controls menu shows a PlayStation-style controller with its buttons named as the DualSense's (L1, R2, L3...).
 - **PS5 in the game's text.** "Please don't turn off your PS5 console", and your saves live on "PS5 storage".
@@ -159,7 +160,7 @@ Circle, Options or L3 + R3 go back to the game. Changes apply at once and are sa
 
 | Page | Settings |
 | --- | --- |
-| **Picture** | Render resolution (1080p, 1620p, 4K), V-Sync, frame rate counter, texture filtering (16x by default) and sharpness, smooth menus and HUD, the Xbox soft filter (off by default) |
+| **Picture** | Render resolution (1080p, 1620p, 4K), widescreen, V-Sync, frame rate counter, texture filtering (16x by default) and sharpness, smooth menus and HUD, the Xbox soft filter (off by default) |
 | **Controls** | Left trigger aims, vibration, stick deadzone, trigger threshold |
 
 The app's `README.txt` describes every setting.

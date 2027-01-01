@@ -310,3 +310,23 @@ call = "TS2_StartPlace"
 [[hook]]  # the player an enemy saw last, among all of them
 at = 0x000805FD
 call = "TS2_SeenLast"
+
+[[hook]]  # widescreen (ts2_wide.cpp): the cutscene camera's width, kept for what the game works out from it
+at = 0x00032E2E
+call = "TS2_WideSceneCamera"
+
+[[hook]]  # ... and the player's camera's
+at = 0x00095D29
+call = "TS2_WidePlayerCamera"
+
+[[hook]]  # a shape starts: the one before it has all its corners
+at = 0x001C8E35
+call = "TS2_FlatDone"
+
+[[hook]]  # ... it has its room in the vertex buffer
+at = 0x001C8F8F
+call = "TS2_FlatStart"
+
+[[hook]]  # the shapes so far are about to be drawn
+at = 0x001C98AF
+call = "TS2_FlatDone"

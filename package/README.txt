@@ -1,4 +1,4 @@
-reSplit2 0.1.8 - TimeSplitters 2 (US Xbox), recompiled for the PS5
+reSplit2 0.1.9 - TimeSplitters 2 (US Xbox), recompiled for the PS5
 ==================================================================
 
 A test build. An unofficial fan port: the original Xbox game's code, statically recompiled into a native PS5 app.
@@ -58,14 +58,15 @@ The menus and prompts show PlayStation buttons: Cross for the Xbox's A, Circle f
 The Controls menu shows a PlayStation controller and names its buttons as the DualSense's (L1, R2, L3...). With
 "Left trigger aims" on, the line for the Xbox's left trigger says R3 and the one for the right stick's click says L2.
 
-The game has no widescreen mode on the Xbox, so it keeps its 4:3 picture with bars at the sides.
+The picture fills a 16:9 TV: you see more at the sides, and the HUD keeps its shape. The settings menu's "Widescreen"
+(Picture page) goes back to the Xbox's 4:3 picture with bars at the sides.
 
 In-game menu
 ------------
 Press L3 + R3 (both sticks in) at any time. The game stands still behind it. Move with the d-pad or left stick,
 Cross to choose, L1 / R1 to change page, and Circle, Options or L3 + R3 to go back to the game.
 
-  Picture   render resolution (1080p, 1620p, 4K), V-Sync, frame rate counter, texture filtering (16x by default)
+  Picture   render resolution (1080p, 1620p, 4K), widescreen, V-Sync, frame rate counter, texture filtering (16x)
             and sharpness, smooth menus and HUD, the Xbox soft filter (off by default: the game softened its picture
             for old TVs, which looks blurry at 4K)
   Controls  left trigger aims, vibration, stick deadzone, trigger threshold

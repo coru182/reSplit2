@@ -51,6 +51,7 @@ struct Item {
 const std::vector<Item>& Items() {
     static const std::vector<Item> items = {
         {"display.render_percent", 0, false, {"50", "75", "100"}, {"1080p (50%)", "1620p (75%)", "4K (100%)"}},
+        {"graphics.widescreen", 0, false, {}, {}, "Widescreen (16:9)"},
         {"display.vsync", 0},
         {"display.show_fps", 0},
         {"graphics.anisotropic_filtering", 0},
