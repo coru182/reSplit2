@@ -288,3 +288,45 @@ on_true = 0x001D1F89
 [[hook]]  # the frame timer reads the vertical blank count: at most one frame per 60 Hz blank, as the Xbox's Swap kept it
 at = 0x001AE009
 call = "TS2_FramePace"
+
+# the story with three and four players (ts2_coop4.cpp)
+[[hook]]  # the main menu's Story entry: "Story Co-op" for three and four players too
+at = 0x00099D6B
+call = "TS2_StoryName"
+
+[[hook]]  # ... and never greyed out
+at = 0x00099DA1
+call = "TS2_StoryOpen"
+on_true = 0x00099DA7
+
+[[hook]]  # level items marked "two players only" are there for three and four
+at = 0x000DF272
+call = "TS2_LevelFor"
+
+[[hook]]  # a checkpoint's starting places: players three and four use the first two's
+at = 0x00142D8B
+call = "TS2_StartPlace"
+
+[[hook]]  # the player an enemy saw last, among all of them
+at = 0x000805FD
+call = "TS2_SeenLast"
+
+[[hook]]  # widescreen (ts2_wide.cpp): the cutscene camera's width, kept for what the game works out from it
+at = 0x00032E2E
+call = "TS2_WideSceneCamera"
+
+[[hook]]  # ... and the player's camera's
+at = 0x00095D29
+call = "TS2_WidePlayerCamera"
+
+[[hook]]  # a shape starts: the one before it has all its corners
+at = 0x001C8E35
+call = "TS2_FlatDone"
+
+[[hook]]  # ... it has its room in the vertex buffer
+at = 0x001C8F8F
+call = "TS2_FlatStart"
+
+[[hook]]  # the shapes so far are about to be drawn
+at = 0x001C98AF
+call = "TS2_FlatDone"

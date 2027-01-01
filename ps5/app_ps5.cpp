@@ -26,6 +26,7 @@ void Load() {
     // the PS5's defaults where they differ from the PC's: 16x texture filtering (walls and floors seen at an angle
     // stay sharp at 4K; the GPU hardly notices)
     Get().aniso = 16;
+    Get().widescreen = true;
     std::error_code ec;
     const bool first = !std::filesystem::exists(SettingsFile(), ec);
     std::string error;
@@ -41,10 +42,19 @@ void Load() {
         }
         if (FILE* f = std::fopen(mark.c_str(), "w")) std::fclose(f);
     }
+    // before 0.1.9 the picture was always 4:3 and the settings file said so: widescreen is turned on once
+    const std::filesystem::path wide = ps5::DataDir() / "defaults-0.1.9";
+    if (!std::filesystem::exists(wide, ec)) {
+        if (!first && !Get().widescreen) {
+            Get().widescreen = true;
+            LOGI("settings: widescreen on (the default since 0.1.9)");
+            if (!cfg::Write(SettingsFile().string(), SettingsList())) LOGE("settings: could not write %s", SettingsFile().c_str());
+        }
+        if (FILE* f = std::fopen(wide.c_str(), "w")) std::fclose(f);
+    }
     Settings& s = Get();
     s.renderer = 1;                  // Vulkan: the only renderer here
     s.display_mode = DisplayMode::Fullscreen;
-    s.widescreen = false;            // TimeSplitters 2 draws 4:3 only: side bars on the TV, as the Xbox shows it
     s.keyboard = false;
     s.discord = false;
     s.texture_dump = false;          // a tool for making this port, never on in play
@@ -73,11 +83,11 @@ float RenderScale(uint32_t guest_height) {
     uint32_t pct = std::clamp(Get().render_percent, 25u, 200u);
     return std::max(1.0f, float(Output().height) * float(pct) / 100.0f / float(guest_height));
 }
-// TimeSplitters 2 has no widescreen mode on the Xbox: the console reports a 4:3 TV and the picture keeps 4:3, with
+// TimeSplitters 2 has no widescreen mode on the Xbox: game/src/game/ts2_wide.cpp makes one. Off: the Xbox's 4:3, with
 // side bars
-bool Widescreen() { return false; }
+bool Widescreen() { return Get().widescreen; }
 float g_max_frame_aspect = 16.0f / 9.0f;
-float FrameAspect() { return 4.0f / 3.0f; }
+float FrameAspect() { return Widescreen() ? 16.0f / 9.0f : 4.0f / 3.0f; }
 
 std::filesystem::path ExeDir() { return ps5::DataDir(); }
 int Instance() { return 0; }

@@ -572,3 +572,19 @@ diff -ruN a/sdk/xdk/4721/layout.toml b/sdk/xdk/4721/layout.toml
 +# CDevice + 0x350..0x35C  push-buffer recording state: D3DDevice_BeginPushBuffer 0x11AFDB stores the buffer at +0x350,
 +#                         clears +0x354, saves the push pointer/threshold at +0x35C/+0x358; EndPushBuffer 0x11B04B restores them
 +# CDevice + 0x2550        = miniport + 0x190 (vertical blank callback slot)
+diff -ruN a/sdk/runtime/kernel/files.cpp b/sdk/runtime/kernel/files.cpp
+--- a/sdk/runtime/kernel/files.cpp	2027-01-01 16:25:12.861378086 +0000
++++ b/sdk/runtime/kernel/files.cpp	2027-01-01 16:25:12.863045784 +0000
+@@ -99,7 +99,11 @@
+ 
+ uint64_t ToFileTime(fs::file_time_type t) {
+     using namespace std::chrono;
+-    auto sys = time_point_cast<nanoseconds>(t - fs::file_time_type::clock::now() + system_clock::now());
++    // the two clocks' distance, a fixed number of seconds, measured once and rounded: the same file gives the same
++    // time each time (TimeSplitters 2 takes a profile whose time has moved for one on a memory unit pulled out)
++    static const seconds apart = round<seconds>(system_clock::now().time_since_epoch() -
++                                                fs::file_time_type::clock::now().time_since_epoch());
++    auto sys = sys_time<nanoseconds>(duration_cast<nanoseconds>(t.time_since_epoch() + apart));
+     return uint64_t(sys.time_since_epoch().count() / 100 + 116444736000000000ll);
+ }
+ 
